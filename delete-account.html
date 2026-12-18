@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delete Your Account · Top Scout</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0c2923; color: #eef3ea;
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 24px 20px 64px; }
+header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center;
+  justify-content: space-between; margin-bottom: 8px; }
+.brand { font-weight: 800; font-style: italic; font-size: 26px;
+  letter-spacing: .02em; color: #ffb42e; text-transform: uppercase; }
+.lang a { margin-left: 12px; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 28px; }
+nav a { padding: 6px 14px; border-radius: 999px; background: #14392f;
+  text-decoration: none; font-size: 15px; }
+nav a.here { background: #ffb42e; color: #1d1503; font-weight: 600; }
+a { color: #ffc65c; }
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 12px; }
+h2 { font-size: 20px; color: #ffb42e; margin: 32px 0 8px; }
+p, ul { margin: 0 0 14px; }
+ul { padding-left: 22px; }
+li { margin-bottom: 6px; }
+.js.tr [data-lang="en"], .js.en [data-lang="tr"] { display: none; }
+section + section { margin-top: 56px; }
+</style>
+<script>
+(function () {
+  function pick() {
+    var lang = location.hash.slice(1);
+    if (lang !== 'tr' && lang !== 'en') {
+      lang = (navigator.language || 'en').toLowerCase().indexOf('tr') === 0
+        ? 'tr' : 'en';
+    }
+    document.documentElement.className = 'js ' + lang;
+    document.documentElement.lang = lang;
+  }
+  pick();
+  window.addEventListener('hashchange', pick);
+})();
+</script>
+</head>
+<body>
+<main>
+<header>
+<span class="brand">Top Scout</span>
+<span class="lang"><a href="#tr">Türkçe</a><a href="#en">English</a></span>
+</header>
+<section lang="tr" data-lang="tr">
+<nav>
+<a href="privacy.html#tr">Gizlilik Politikası</a>
+<a href="terms.html#tr">Kullanım Koşulları</a>
+<a href="delete-account.html#tr" class="here">Hesap Silme</a>
+</nav>
+<h1>Hesap Silme</h1>
+<p>Bu sayfa, TigerByte Games tarafından sunulan Top Scout oyunundaki hesabını ve ona bağlı verileri nasıl sileceğini anlatır.</p>
+<h2>Uygulamadan silme</h2>
+<ul>
+<li>Top Scout'u aç ve hesabına giriş yap.</li>
+<li>Ayarlar &gt; Hesap &gt; Hesabı sil adımlarını izle.</li>
+<li>Onay verdiğinde hesabın hemen silinir.</li>
+</ul>
+<h2>Uygulamaya erişemiyorsan</h2>
+<p>Hesabına kayıtlı e-posta adresinden <a href="mailto:tigerbytegameapps@gmail.com">tigerbytegameapps@gmail.com</a> adresine "Hesabımı sil" konulu bir e-posta gönder. Talebini en geç 30 gün içinde yerine getirir ve sana haber veririz.</p>
+<h2>Silinen veriler</h2>
+<ul>
+<li>E-posta adresin ve şifren</li>
+<li>Kullanıcı adın ve profilin</li>
+<li>Dereceli puanın, ligin ve maç sonuçların</li>
+<li>Coin bakiyen, rozetlerin ve süslerin</li>
+<li>Hesabına bağlı satın alma kayıtların</li>
+</ul>
+<h2>Saklanan veriler</h2>
+<ul>
+<li>Hesabın silindikten sonra bizde sana ait kişisel veri kalmaz.</li>
+<li>Google Play'in ve Google AdMob'un kendi tuttuğu ödeme ve reklam kayıtları Google'ın politikalarına tabidir; bunlar için Google hesabının ayarlarını kullanabilirsin.</li>
+<li>Yalnızca cihazında tutulan veriler (tek kişilik modlardaki ilerlemen, ayarların) uygulamayı kaldırdığında silinir.</li>
+</ul>
+<h2>Hesabı silmeden veri silme</h2>
+<p>Hesabını kapatmadan belirli verilerinin silinmesini istersen aynı adrese yazabilirsin.</p>
+<h2>İletişim</h2>
+<p><a href="mailto:tigerbytegameapps@gmail.com">tigerbytegameapps@gmail.com</a></p>
+</section>
+<section lang="en" data-lang="en">
+<nav>
+<a href="privacy.html#en">Privacy Policy</a>
+<a href="terms.html#en">Terms of Service</a>
+<a href="delete-account.html#en" class="here">Delete Your Account</a>
+</nav>
+<h1>Delete Your Account</h1>
+<p>This page explains how to delete your account, and the data linked to it, in Top Scout by TigerByte Games.</p>
+<h2>Delete it in the app</h2>
+<ul>
+<li>Open Top Scout and sign in.</li>
+<li>Go to Settings &gt; Account &gt; Delete account.</li>
+<li>Once you confirm, your account is deleted immediately.</li>
+</ul>
+<h2>If you can't open the app</h2>
+<p>Send an email with the subject "Delete my account" to <a href="mailto:tigerbytegameapps@gmail.com">tigerbytegameapps@gmail.com</a> from the address registered to your account. We will complete the request within 30 days and let you know.</p>
+<h2>Data that is deleted</h2>
+<ul>
+<li>Your email address and password</li>
+<li>Your username and profile</li>
+<li>Your ranked rating, league and match results</li>
+<li>Your coin balance, badges and cosmetics</li>
+<li>Purchase records linked to your account</li>
+</ul>
+<h2>Data that is kept</h2>
+<ul>
+<li>After deletion we hold no personal data about you.</li>
+<li>Payment and ad records held by Google Play and Google AdMob are governed by Google's own policies; use your Google account settings for those.</li>
+<li>Data stored only on your device (single-player progress, settings) is removed when you uninstall the app.</li>
+</ul>
+<h2>Deleting data without deleting your account</h2>
+<p>If you want specific data removed while keeping your account, write to the same address.</p>
+<h2>Contact</h2>
+<p><a href="mailto:tigerbytegameapps@gmail.com">tigerbytegameapps@gmail.com</a></p>
+</section>
+</main>
+</body>
+</html>
