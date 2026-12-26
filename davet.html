@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Top Scout</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; align-items: center;
+  justify-content: center; background: #0c2923; color: #eef3ea;
+  font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { width: 100%; max-width: 420px; padding: 28px 20px; text-align: center; }
+.brand { font-weight: 800; font-style: italic; font-size: 30px;
+  letter-spacing: .02em; color: #ffb42e; text-transform: uppercase; }
+.card { margin-top: 20px; padding: 22px 18px; border-radius: 20px;
+  background: #123c33; border: 1px solid #ffb42e; }
+h1 { font-size: 21px; margin: 0 0 6px; }
+p { margin: 0 0 14px; color: #97b4a8; }
+.label { font-size: 14px; color: #97b4a8; margin: 0; }
+.code { font-weight: 800; font-style: italic; font-size: 44px;
+  letter-spacing: .08em; color: #ffb42e; margin: 2px 0 16px;
+  word-break: break-all; user-select: all; }
+a.btn, button { display: block; width: 100%; margin-top: 10px; padding: 13px;
+  border-radius: 999px; font: inherit; font-weight: 700; text-decoration: none;
+  cursor: pointer; border: 1px solid #2b6657; background: transparent;
+  color: #eef3ea; }
+a.btn.primary { background: #ffb42e; border-color: #ffb42e; color: #1d1503; }
+.note { margin-top: 16px; font-size: 14px; }
+.hidden { display: none; }
+</style>
+</head>
+<body>
+<main>
+<div class="brand">Top Scout</div>
+<div class="card">
+<h1 id="title"></h1>
+<p id="desc"></p>
+<div id="codeBox" class="hidden">
+<p class="label" id="codeLabel"></p>
+<div class="code" id="code"></div>
+<button type="button" id="copy"></button>
+</div>
+<a class="btn primary" id="open" href="#"></a>
+<a class="btn" id="play" href="#"></a>
+<p class="note" id="note"></p>
+</div>
+</main>
+<script>
+(function () {
+  // Derleme betiği (tool/build_legal.dart) bunu "oda" ya da "davet" yapar.
+  var kind = 'davet';
+  var pkg = 'com.tigerbytegames.topscout';
+  var play = 'https://play.google.com/store/apps/details?id=' + pkg;
+  var tr = (navigator.language || 'en').toLowerCase().indexOf('tr') === 0;
+  var text = {
+    oda: {
+      tr: ['Düelloya davet edildin!', 'Top Scout\'u aç, oda koduyla arkadaşının odasına katıl.', 'Oda kodu'],
+      en: ['You\'re invited to a duel!', 'Open Top Scout and join your friend\'s room with this code.', 'Room code']
+    },
+    davet: {
+      tr: ['Top Scout\'a davet edildin!', 'Hesap açınca bu kodu gir; 3 oyun bitirince ikiniz de 5M coin kazanın.', 'Davet kodu'],
+      en: ['You\'re invited to Top Scout!', 'Enter this code after creating an account: after 3 games you both get 5M coins.', 'Invite code']
+    }
+  };
+  var ui = tr
+    ? { open: 'Uygulamada aç', play: 'Google Play\'den indir', copy: 'Kodu kopyala', copied: 'Kopyalandı', note: 'Uygulama yüklüyse "Uygulamada aç"a dokun; değilse önce indir, sonra kodu gir.' }
+    : { open: 'Open in the app', play: 'Get it on Google Play', copy: 'Copy code', copied: 'Copied', note: 'If the app is installed, tap "Open in the app"; otherwise install it first, then enter the code.' };
+  var t = text[kind][tr ? 'tr' : 'en'];
+  document.documentElement.lang = tr ? 'tr' : 'en';
+  document.getElementById('title').textContent = t[0];
+  document.getElementById('desc').textContent = t[1];
+  document.getElementById('codeLabel').textContent = t[2];
+  document.getElementById('note').textContent = ui.note;
+
+  var params = new URLSearchParams(location.search);
+  var code = (params.get('kod') || '').trim().toUpperCase();
+  var valid = kind === 'oda'
+    ? /^[A-Z0-9]{6}$/.test(code)
+    : /^[A-Za-z0-9_ğüşıöçĞÜŞİÖÇ]{3,16}$/.test(code);
+
+  var playLink = document.getElementById('play');
+  playLink.textContent = ui.play;
+  playLink.href = play;
+  var open = document.getElementById('open');
+  open.textContent = ui.open;
+  if (!valid) {
+    open.classList.add('hidden');
+    playLink.classList.add('primary');
+    return;
+  }
+  document.getElementById('code').textContent = code;
+  document.getElementById('codeBox').classList.remove('hidden');
+
+  var android = /Android/i.test(navigator.userAgent);
+  var path = 'app/' + kind + '/' + encodeURIComponent(code);
+  function intent(fallback) {
+    return 'intent://' + path + '#Intent;scheme=topscout;package=' + pkg +
+      ';S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end';
+  }
+  open.href = android ? intent(play) : 'topscout://' + path;
+
+  var copy = document.getElementById('copy');
+  copy.textContent = ui.copy;
+  copy.addEventListener('click', function () {
+    function done() { copy.textContent = ui.copied; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(done, legacy);
+    } else {
+      legacy();
+    }
+    function legacy() {
+      var area = document.createElement('textarea');
+      area.value = code;
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(area);
+    }
+  });
+
+  // Telefonda uygulama hemen açılmayı dener. Uygulama yoksa tarayıcı bu
+  // sayfaya "yok=1" ile döner; kod görünür kalır, kullanıcı kopyalayıp
+  // Google Play'e gidebilir.
+  if (android && params.get('yok') !== '1') {
+    params.set('yok', '1');
+    var back = location.origin + location.pathname + '?' + params.toString();
+    location.replace(intent(back));
+  }
+})();
+</script>
+</body>
+</html>
